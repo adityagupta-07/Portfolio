@@ -1,0 +1,111 @@
+.c-contact .panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  padding: 52px;
+  background:
+    radial-gradient(ellipse 60% 80% at 0% 0%, rgba(164, 118, 255, 0.14), transparent 60%),
+    var(--surface);
+}
+.c-contact .panel:hover {
+  background:
+    radial-gradient(ellipse 60% 80% at 0% 0%, rgba(164, 118, 255, 0.14), transparent 60%),
+    var(--surface);
+}
+.c-contact .h2 {
+  margin-bottom: 18px;
+}
+.c-contact .sub {
+  color: var(--muted);
+  margin-bottom: 28px;
+  max-width: 380px;
+}
+.c-contact .mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 1px dashed var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.3s var(--ease);
+  max-width: 100%;
+}
+.c-contact .mail:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.c-contact .mail span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.c-contact .mail svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+}
+.c-contact .loc {
+  margin-top: 22px;
+  color: var(--faint);
+  font-size: 0.88rem;
+}
+.c-contact form {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.c-contact label span {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 7px;
+  letter-spacing: 0.02em;
+}
+.c-contact input,
+.c-contact textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.3);
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+  resize: none;
+}
+.c-contact input::placeholder,
+.c-contact textarea::placeholder {
+  color: var(--faint);
+}
+.c-contact input:focus,
+.c-contact textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.c-contact input.bad,
+.c-contact textarea.bad {
+  border-color: #ff6b6b;
+}
+.c-contact form .btn {
+  justify-self: start;
+}
+.c-contact small {
+  color: var(--faint);
+  font-size: 0.76rem;
+}
+@media (max-width: 860px) {
+  .c-contact .panel {
+    grid-template-columns: 1fr;
+    padding: 30px 22px;
+    gap: 34px;
+  }
+}

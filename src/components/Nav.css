@@ -1,0 +1,103 @@
+.c-nav .nav-shell {
+  position: fixed;
+  z-index: 100;
+  top: 18px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.c-nav nav {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.035);
+  transition:
+    border-color 0.4s,
+    background 0.4s,
+    box-shadow 0.4s;
+}
+.c-nav nav.scrolled {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.055);
+}
+.c-nav .mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), #6d3df0);
+  color: #0a0a0d;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: -0.02em;
+}
+.c-nav ul {
+  display: flex;
+  gap: 2px;
+  margin: 0 6px;
+}
+.c-nav ul a {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: all 0.3s var(--ease);
+}
+.c-nav ul a:hover {
+  color: var(--text);
+}
+.c-nav ul a.active {
+  color: var(--text);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.c-nav .cta {
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 0.84rem;
+  transition: all 0.3s var(--ease);
+}
+.c-nav .cta:hover {
+  background: var(--accent);
+  transform: scale(1.04);
+}
+
+/* Mobile: bottom tab bar */
+@media (max-width: 860px) {
+  .c-nav .nav-shell {
+    top: auto;
+    bottom: 14px;
+  }
+  .c-nav nav {
+    width: calc(100% - 28px);
+    padding: 6px;
+    border-color: var(--line);
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .c-nav .brand,
+  .c-nav .cta {
+    display: none;
+  }
+  .c-nav ul {
+    width: 100%;
+    justify-content: space-between;
+    margin: 0;
+  }
+  .c-nav ul a {
+    padding: 9px 6px;
+    font-size: 0.64rem;
+    letter-spacing: 0.01em;
+  }
+}

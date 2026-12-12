@@ -1,0 +1,39 @@
+.c-about .tight {
+  padding: 90px 0 40px;
+}
+.c-about .box {
+  display: flex;
+  gap: 26px;
+  align-items: flex-start;
+  max-width: 720px;
+}
+.c-about .avatar {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(164, 118, 255, 0.35);
+}
+.c-about .body .eyebrow {
+  margin-bottom: 10px;
+}
+.c-about .txt {
+  color: var(--muted);
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+.c-about .txt:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 560px) {
+  .c-about .box {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
