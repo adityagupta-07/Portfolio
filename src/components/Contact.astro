@@ -1,0 +1,185 @@
+---
+import { site } from "../data/site";
+---
+
+<section id="contact">
+  <div class="wrap">
+    <div class="panel card reveal">
+      <div class="left">
+        <p class="eyebrow">Contact</p>
+        <h2 class="h2">Let's build something <span class="grad">together</span></h2>
+        <p class="sub">
+          Got a project, an opportunity or just want to say hi? My inbox is open.
+        </p>
+        <button type="button" class="mail glass liquid" id="copy" data-email={site.email} aria-label="Copy email address">
+          <span id="mail-text">{site.email}</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
+        </button>
+        <p class="loc">📍 {site.location}</p>
+      </div>
+
+      <form id="form" novalidate>
+        <label>
+          <span>Name</span>
+          <input name="name" type="text" placeholder="Your name" required autocomplete="name" />
+        </label>
+        <label>
+          <span>Message</span>
+          <textarea name="message" rows="5" placeholder="What's on your mind?" required></textarea>
+        </label>
+        <button type="submit" class="btn primary liquid">
+          Send message
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z" /></svg>
+        </button>
+        <small>Opens your email app with the message ready to send.</small>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    padding: 52px;
+    background:
+      radial-gradient(ellipse 60% 80% at 0% 0%, rgba(164, 118, 255, 0.14), transparent 60%),
+      var(--surface);
+  }
+  .panel:hover {
+    background:
+      radial-gradient(ellipse 60% 80% at 0% 0%, rgba(164, 118, 255, 0.14), transparent 60%),
+      var(--surface);
+  }
+  .h2 {
+    margin-bottom: 18px;
+  }
+  .sub {
+    color: var(--muted);
+    margin-bottom: 28px;
+    max-width: 380px;
+  }
+  .mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    padding: 12px 18px;
+    border-radius: 14px;
+    border: 1px dashed var(--line-strong);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.3s var(--ease);
+    max-width: 100%;
+  }
+  .mail:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .mail span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mail svg {
+    flex: none;
+    width: 17px;
+    height: 17px;
+  }
+  .loc {
+    margin-top: 22px;
+    color: var(--faint);
+    font-size: 0.88rem;
+  }
+  form {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+  }
+  label span {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 7px;
+    letter-spacing: 0.02em;
+  }
+  input,
+  textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: rgba(0, 0, 0, 0.3);
+    transition:
+      border-color 0.3s,
+      box-shadow 0.3s;
+    resize: none;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--faint);
+  }
+  input:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  input.bad,
+  textarea.bad {
+    border-color: #ff6b6b;
+  }
+  form .btn {
+    justify-self: start;
+  }
+  small {
+    color: var(--faint);
+    font-size: 0.76rem;
+  }
+  @media (max-width: 860px) {
+    .panel {
+      grid-template-columns: 1fr;
+      padding: 30px 22px;
+      gap: 34px;
+    }
+  }
+</style>
+
+<script>
+  import { site } from "../data/site";
+
+  const copy = document.getElementById("copy") as HTMLButtonElement;
+  const label = document.getElementById("mail-text")!;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(site.email);
+      label.textContent = "Copied ✓";
+    } catch {
+      location.href = `mailto:${site.email}`;
+    }
+    setTimeout(() => (label.textContent = site.email), 1800);
+  });
+
+  const form = document.getElementById("form") as HTMLFormElement;
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = form.elements.namedItem("name") as HTMLInputElement;
+    const msg = form.elements.namedItem("message") as HTMLTextAreaElement;
+    let ok = true;
+    [name, msg].forEach((f) => {
+      const bad = !f.value.trim();
+      f.classList.toggle("bad", bad);
+      if (bad) ok = false;
+    });
+    if (!ok) return;
+    const subject = encodeURIComponent(`Portfolio message from ${name.value.trim()}`);
+    const body = encodeURIComponent(`${msg.value.trim()}\n\n— ${name.value.trim()}`);
+    location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
+  });
+</script>

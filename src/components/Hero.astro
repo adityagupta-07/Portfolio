@@ -1,0 +1,394 @@
+---
+import { site } from "../data/site";
+---
+
+<section id="home" class="hero">
+  <div class="wrap grid">
+    <div class="copy">
+      <p class="status glass reveal">
+        <span class="dot"></span>{site.location}
+      </p>
+      <h1 class="reveal" style="--i:1">
+        <span class="small">Hi, I'm {site.name.split(" ")[0]}.</span>
+        <span class="big"><span class="grad">Built</span> <span class="emo">🚀🔥</span><br /><span class="grad">Different</span></span>
+      </h1>
+      <p class="lede reveal" style="--i:2">
+        <strong>Python &amp; DevOps.</strong> I automate the repetitive, containerise the messy and
+        ship things that just <em>work</em>. Linux, Docker, Kubernetes and AWS are my daily toolkit.
+      </p>
+      <div class="actions reveal" style="--i:3">
+        <a href="#projects" class="btn primary liquid">
+          View my work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </a>
+        <a href="#contact" class="btn glass liquid">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="term reveal" style="--i:2" aria-hidden="true">
+      <div class="bar">
+        <i></i><i></i><i></i>
+        <span id="term-title">aditya@devops: ~/pipeline</span>
+      </div>
+      <pre><code id="term-code"></code></pre>
+    </div>
+  </div>
+  <a href="#about" class="scroll" aria-label="Scroll down"><span></span></a>
+</section>
+
+<style>
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: 130px 0 90px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 0 0 rgba(169, 255, 91, 0.6);
+    animation: ping 2.2s infinite;
+  }
+  @keyframes ping {
+    70% {
+      box-shadow: 0 0 0 10px rgba(169, 255, 91, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(169, 255, 91, 0);
+    }
+  }
+  h1 {
+    line-height: 1;
+    margin-bottom: 26px;
+  }
+  .small {
+    display: block;
+    font-size: clamp(1.05rem, 2vw, 1.4rem);
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 14px;
+    letter-spacing: 0;
+  }
+  .big {
+    display: block;
+    font-size: clamp(3.1rem, 8.4vw, 6.4rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+  }
+  .emo {
+    -webkit-text-fill-color: initial;
+    display: inline-block;
+    font-size: 0.8em;
+    letter-spacing: 0;
+    animation: bob 3.2s ease-in-out infinite;
+  }
+  @keyframes bob {
+    50% {
+      transform: translateY(-8px) rotate(-6deg);
+    }
+  }
+  .lede {
+    max-width: 520px;
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    color: var(--muted);
+    margin-bottom: 34px;
+  }
+  .lede strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .lede em {
+    color: var(--accent);
+    font-style: normal;
+    font-weight: 600;
+  }
+  .actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* terminal */
+  .term {
+    border-radius: 18px;
+    border: 1px solid var(--line-strong);
+    background: rgba(12, 12, 16, 0.78);
+    backdrop-filter: blur(14px);
+    box-shadow:
+      0 40px 90px -30px rgba(109, 61, 240, 0.45),
+      0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+    overflow: hidden;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.025);
+  }
+  .bar i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #3a3a44;
+  }
+  .bar i:nth-child(1) { background: #ff5f57; }
+  .bar i:nth-child(2) { background: #febc2e; }
+  .bar i:nth-child(3) { background: #28c840; }
+  .bar span {
+    margin-left: 10px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--faint);
+  }
+  pre {
+    padding: 22px 22px 26px;
+    font-family: var(--mono);
+    font-size: clamp(0.74rem, 1.2vw, 0.88rem);
+    line-height: 2;
+    color: var(--text);
+    overflow: hidden;
+    /* fixed height (7 lines) so the layout never jumps while typing/deleting */
+    height: calc(14em + 48px);
+  }
+  code {
+    display: block;
+    white-space: pre;
+  }
+  :global(#term-code .ln) {
+    display: block;
+    min-height: 2em;
+  }
+  :global(#term-code b) {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  :global(#term-code em) {
+    color: var(--ok);
+    font-style: normal;
+    font-weight: 700;
+  }
+  :global(#term-code .dim) {
+    color: var(--faint);
+  }
+  :global(#term-code .caret) {
+    display: inline-block;
+    width: 9px;
+    height: 1.1em;
+    margin-left: 1px;
+    background: var(--accent);
+    vertical-align: text-bottom;
+    animation: blink 1s steps(2) infinite;
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  .scroll {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    translate: -50% 0;
+    width: 26px;
+    height: 42px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 14px;
+  }
+  .scroll span {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 3px;
+    height: 8px;
+    margin-left: -1.5px;
+    border-radius: 2px;
+    background: var(--accent);
+    animation: wheel 1.8s ease-in-out infinite;
+  }
+  @keyframes wheel {
+    0% { opacity: 0; transform: translateY(0); }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(14px); }
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 44px;
+    }
+    .term {
+      transform: none;
+    }
+    .scroll {
+      display: none;
+    }
+    .hero {
+      padding-top: 100px;
+    }
+  }
+</style>
+
+<script>
+  // Terminal that types a command set fast, deletes it all, then types the next one.
+  type Line = { k: "cmd" | "dim" | "ok" | "end"; t: string };
+  const SCENES: { title: string; lines: Line[] }[] = [
+    {
+      title: "aditya@devops: ~/pipeline",
+      lines: [
+        { k: "cmd", t: "git push origin main" },
+        { k: "dim", t: "→ pipeline #128 started…" },
+        { k: "ok", t: "lint & tests passed" },
+        { k: "ok", t: "docker image built" },
+        { k: "ok", t: "deployed to kubernetes" },
+        { k: "end", t: "shipped. zero downtime." },
+        { k: "cmd", t: "" },
+      ],
+    },
+    {
+      title: "aditya@devops: ~/api",
+      lines: [
+        { k: "cmd", t: "docker build -t api:latest ." },
+        { k: "dim", t: "→ building image… 14.2s" },
+        { k: "ok", t: "image api:latest ready" },
+        { k: "cmd", t: "docker run -d -p 8000:8000 api" },
+        { k: "ok", t: "container up & healthy" },
+        { k: "cmd", t: "" },
+      ],
+    },
+    {
+      title: "aditya@devops: ~/k8s",
+      lines: [
+        { k: "cmd", t: "kubectl apply -f deploy.yaml" },
+        { k: "dim", t: "→ deployment.apps/api configured" },
+        { k: "cmd", t: "kubectl rollout status deploy/api" },
+        { k: "ok", t: "rolled out 3/3 pods" },
+        { k: "end", t: "zero-downtime release." },
+        { k: "cmd", t: "" },
+      ],
+    },
+    {
+      title: "aditya@devops: ~/automation",
+      lines: [
+        { k: "cmd", t: "python backup.py --bucket prod" },
+        { k: "dim", t: "→ compressing 128 files…" },
+        { k: "ok", t: "archive created (42 MB)" },
+        { k: "ok", t: "uploaded to aws s3" },
+        { k: "end", t: "backup done in 4.2s." },
+        { k: "cmd", t: "" },
+      ],
+    },
+    {
+      title: "aditya@devops: ~/infra",
+      lines: [
+        { k: "cmd", t: "terraform apply -auto-approve" },
+        { k: "dim", t: "→ plan: 3 to add, 0 to destroy" },
+        { k: "ok", t: "aws_instance.web created" },
+        { k: "ok", t: "aws_security_group.web created" },
+        { k: "end", t: "apply complete. 3 added." },
+        { k: "cmd", t: "" },
+      ],
+    },
+  ];
+
+  const code = document.getElementById("term-code");
+  const title = document.getElementById("term-title");
+  if (code && title) {
+    const esc = (x: string) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const prefix = (k: Line["k"]) =>
+      k === "cmd" ? "<b>$</b> " : k === "ok" ? "<em>✔</em> " : k === "end" ? "<b>🚀</b> " : "";
+    const CARET = '<i class="caret"></i>';
+
+    // shown[i] = how many characters of line i are visible (-1 = line not started)
+    function render(lines: Line[], shown: number[]) {
+      let html = "";
+      let last = -1;
+      shown.forEach((n, i) => { if (n >= 0) last = i; });
+      lines.forEach((l, i) => {
+        if (shown[i] < 0) return;
+        const txt = esc(l.t.slice(0, shown[i]));
+        const body = l.k === "dim" ? `<span class="dim">${txt}</span>` : txt;
+        html += `<span class="ln">${prefix(l.k)}${body}${i === last ? CARET : ""}</span>`;
+      });
+      code!.innerHTML = html || `<span class="ln">${CARET}</span>`;
+    }
+
+    const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+    let visible = true;
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(code);
+    const whenVisible = async () => { while (!visible) await wait(300); };
+
+    const TYPE_CMD = 22;   // ms per character for commands
+    const TYPE_OUT = 9;    // ms per character for output lines
+    const DELETE_STEP = 12; // ms per delete tick
+    const DELETE_CHARS = 3; // characters removed per tick
+
+    async function play(i: number) {
+      const scene = SCENES[i];
+      title!.textContent = scene.title;
+      const shown = scene.lines.map(() => -1);
+      render(scene.lines, shown);
+
+      // type
+      for (let li = 0; li < scene.lines.length; li++) {
+        const line = scene.lines[li];
+        shown[li] = 0;
+        render(scene.lines, shown);
+        if (li > 0) await wait(line.k === "cmd" ? 260 : 120);
+        for (let c = 1; c <= line.t.length; c++) {
+          await whenVisible();
+          shown[li] = c;
+          render(scene.lines, shown);
+          await wait(line.k === "cmd" ? TYPE_CMD : TYPE_OUT);
+        }
+      }
+      await wait(1800);
+
+      // delete everything, last character first
+      for (let li = scene.lines.length - 1; li >= 0; li--) {
+        while (shown[li] > 0) {
+          await whenVisible();
+          shown[li] = Math.max(0, shown[li] - DELETE_CHARS);
+          render(scene.lines, shown);
+          await wait(DELETE_STEP);
+        }
+        shown[li] = -1;
+        if (li > 0) render(scene.lines, shown);
+      }
+      render(scene.lines, shown);
+      await wait(350);
+    }
+
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const sc = SCENES[0];
+      render(sc.lines, sc.lines.map((l) => l.t.length));
+    } else {
+      (async () => {
+        await wait(500);
+        for (let i = 0; ; i = (i + 1) % SCENES.length) await play(i);
+      })();
+    }
+  }
+</script>
