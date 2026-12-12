@@ -1,0 +1,71 @@
+.c-experience .timeline {
+  list-style: none;
+  position: relative;
+  max-width: 780px;
+  padding-left: 38px;
+  display: grid;
+  gap: 20px;
+}
+.c-experience .timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 14px;
+  bottom: 14px;
+  width: 1px;
+  background: linear-gradient(var(--accent), var(--line) 70%, transparent);
+}
+.c-experience .item {
+  position: relative;
+}
+.c-experience .node {
+  position: absolute;
+  left: -38px;
+  top: 28px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 5px var(--accent-soft);
+}
+.c-experience .body {
+  padding: 26px 28px;
+}
+.c-experience .head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 10px;
+}
+.c-experience h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.c-experience .org {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--accent);
+}
+.c-experience p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 18px;
+}
+.c-experience .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.c-experience .tags li {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: var(--surface);
+}
